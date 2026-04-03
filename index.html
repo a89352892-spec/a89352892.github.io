@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
     <title>Doctor VPN - Ваш надежный защитник</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         * {
             margin: 0;
@@ -12,13 +13,15 @@
         }
 
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            font-family: 'Inter', 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #0a0f1e 0%, #0f172a 50%, #1e1b4b 100%);
             min-height: 100vh;
             color: #f1f5f9;
             line-height: 1.6;
+            overflow-x: hidden;
         }
 
+        /* Красивый градиентный фон */
         .bg-animation {
             position: fixed;
             top: 0;
@@ -34,7 +37,8 @@
             position: absolute;
             width: 200%;
             height: 200%;
-            background: radial-gradient(circle, rgba(59,130,246,0.1) 1px, transparent 1px);
+            background: radial-gradient(circle at 20% 50%, rgba(59,130,246,0.15) 0%, rgba(6,182,212,0.05) 50%, transparent 80%),
+                        radial-gradient(circle at 80% 80%, rgba(139,92,246,0.1) 0%, transparent 60%);
             background-size: 40px 40px;
             animation: moveGrid 20s linear infinite;
         }
@@ -48,6 +52,64 @@
             }
         }
 
+        /* Летающие слова */
+        .floating-words {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .floating-word {
+            position: absolute;
+            font-size: 1.6rem;
+            font-weight: 700;
+            white-space: nowrap;
+            opacity: 0;
+            animation: floatWord 15s linear infinite;
+            font-family: 'Orbitron', monospace;
+            text-shadow: 0 0 15px rgba(59,130,246,0.6);
+            letter-spacing: 1px;
+        }
+
+        @keyframes floatWord {
+            0% {
+                transform: translateX(-10%) translateY(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.5;
+            }
+            90% {
+                opacity: 0.5;
+            }
+            100% {
+                transform: translateX(110%) translateY(-30px) rotate(5deg);
+                opacity: 0;
+            }
+        }
+
+        /* Стили для слов */
+        .floating-word:nth-child(1) { top: 8%; animation-duration: 12s; animation-delay: 0s; color: #3b82f6; }
+        .floating-word:nth-child(2) { top: 22%; animation-duration: 18s; animation-delay: 2s; color: #06b6d4; font-size: 1.9rem; }
+        .floating-word:nth-child(3) { top: 38%; animation-duration: 14s; animation-delay: 4s; color: #8b5cf6; }
+        .floating-word:nth-child(4) { top: 52%; animation-duration: 20s; animation-delay: 1s; color: #ec4899; font-size: 2rem; }
+        .floating-word:nth-child(5) { top: 68%; animation-duration: 16s; animation-delay: 6s; color: #10b981; }
+        .floating-word:nth-child(6) { top: 82%; animation-duration: 22s; animation-delay: 3s; color: #f59e0b; font-size: 1.8rem; }
+        .floating-word:nth-child(7) { top: 14%; animation-duration: 25s; animation-delay: 8s; color: #ef4444; }
+        .floating-word:nth-child(8) { top: 45%; animation-duration: 19s; animation-delay: 10s; color: #06b6d4; font-size: 2.2rem; }
+        .floating-word:nth-child(9) { top: 60%; animation-duration: 17s; animation-delay: 12s; color: #a855f7; }
+        .floating-word:nth-child(10) { top: 75%; animation-duration: 21s; animation-delay: 5s; color: #22c55e; }
+        .floating-word:nth-child(11) { top: 30%; animation-duration: 23s; animation-delay: 7s; color: #f43f5e; font-size: 1.7rem; }
+        .floating-word:nth-child(12) { top: 90%; animation-duration: 13s; animation-delay: 9s; color: #3b82f6; }
+        .floating-word:nth-child(13) { top: 5%; animation-duration: 28s; animation-delay: 11s; color: #d946ef; }
+        .floating-word:nth-child(14) { top: 48%; animation-duration: 24s; animation-delay: 13s; color: #fbbf24; font-size: 2rem; }
+        .floating-word:nth-child(15) { top: 18%; animation-duration: 26s; animation-delay: 14s; color: #34d399; }
+
         .container {
             position: relative;
             z-index: 1;
@@ -60,6 +122,10 @@
             text-align: center;
             padding: 3rem 1rem;
             margin-bottom: 2rem;
+            background: rgba(15, 23, 42, 0.4);
+            backdrop-filter: blur(20px);
+            border-radius: 3rem;
+            border: 1px solid rgba(59,130,246,0.3);
         }
 
         .logo {
@@ -70,22 +136,36 @@
         }
 
         .logo-icon {
-            font-size: 3rem;
+            font-size: 3.5rem;
+            filter: drop-shadow(0 0 20px rgba(59,130,246,0.5));
+            animation: pulse 2s infinite;
         }
 
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.08); }
+        }
+
+        /* Красивый шрифт для заголовка */
         h1 {
-            font-size: 2.5rem;
+            font-size: 3rem;
             font-weight: 800;
-            background: linear-gradient(135deg, #3b82f6, #06b6d4);
+            font-family: 'Orbitron', monospace;
+            background: linear-gradient(135deg, #3b82f6, #06b6d4, #8b5cf6);
             -webkit-background-clip: text;
             background-clip: text;
             color: transparent;
+            letter-spacing: 3px;
+            text-shadow: 0 0 30px rgba(59,130,246,0.3);
         }
 
+        /* Тэглайн тоже красивым шрифтом */
         .tagline {
             font-size: 1.2rem;
             color: #94a3b8;
             margin-top: 0.5rem;
+            font-family: 'Orbitron', monospace;
+            letter-spacing: 1px;
         }
 
         .nav-buttons {
@@ -96,23 +176,28 @@
             flex-wrap: wrap;
         }
 
+        /* Кнопки с красивым шрифтом */
         .nav-btn {
-            background: linear-gradient(135deg, #3b82f6, #06b6d4);
+            background: rgba(59,130,246,0.2);
+            backdrop-filter: blur(10px);
             color: white;
-            border: none;
+            border: 1px solid rgba(59,130,246,0.5);
             padding: 1rem 2.5rem;
             font-size: 1.1rem;
             font-weight: 600;
             border-radius: 100px;
             cursor: pointer;
             transition: all 0.3s ease;
-            box-shadow: 0 10px 20px -5px rgba(59, 130, 246, 0.4);
+            font-family: 'Orbitron', monospace;
+            letter-spacing: 1px;
             min-width: 200px;
         }
 
         .nav-btn:hover {
+            background: linear-gradient(135deg, #3b82f6, #06b6d4);
             transform: translateY(-3px);
             box-shadow: 0 15px 30px -5px rgba(59, 130, 246, 0.6);
+            border-color: transparent;
         }
 
         .nav-btn:active {
@@ -120,8 +205,8 @@
         }
 
         .content {
-            background: rgba(15, 23, 42, 0.8);
-            backdrop-filter: blur(10px);
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(15px);
             border-radius: 2rem;
             padding: 2rem;
             border: 1px solid rgba(59, 130, 246, 0.3);
@@ -148,8 +233,10 @@
         .welcome-icon {
             font-size: 5rem;
             margin-bottom: 1rem;
+            filter: drop-shadow(0 0 20px rgba(59,130,246,0.5));
         }
 
+        /* Красивый шрифт для заголовков в контенте */
         .welcome-content h2 {
             font-size: 2rem;
             margin-bottom: 1rem;
@@ -157,6 +244,7 @@
             -webkit-background-clip: text;
             background-clip: text;
             color: transparent;
+            font-family: 'Orbitron', monospace;
         }
 
         .welcome-content p {
@@ -164,6 +252,7 @@
             color: #cbd5e1;
             max-width: 600px;
             margin: 1rem auto;
+            font-family: 'Inter', sans-serif;
         }
 
         .features-mini {
@@ -178,6 +267,13 @@
             padding: 1rem;
             border-radius: 1rem;
             border: 1px solid rgba(59, 130, 246, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .feature-mini:hover {
+            transform: translateY(-5px);
+            border-color: #3b82f6;
+            background: rgba(59,130,246,0.15);
         }
 
         .feature-mini span {
@@ -186,16 +282,20 @@
             margin-bottom: 0.5rem;
         }
 
+        /* Красивый шрифт для заголовков карточек */
         .feature-mini h4 {
             color: #3b82f6;
             margin-bottom: 0.5rem;
+            font-family: 'Orbitron', monospace;
         }
 
         .feature-mini p {
             font-size: 0.9rem;
             margin: 0;
+            font-family: 'Inter', sans-serif;
         }
 
+        /* Тарифы */
         .tariffs-content h2 {
             text-align: center;
             font-size: 2rem;
@@ -204,6 +304,7 @@
             -webkit-background-clip: text;
             background-clip: text;
             color: transparent;
+            font-family: 'Orbitron', monospace;
         }
 
         .tariff-cards {
@@ -217,6 +318,7 @@
 
         .tariff-card {
             background: rgba(30, 41, 59, 0.6);
+            backdrop-filter: blur(10px);
             border-radius: 1.5rem;
             padding: 2rem;
             text-align: center;
@@ -245,8 +347,10 @@
             border-radius: 100px;
             font-size: 0.8rem;
             font-weight: 600;
+            font-family: 'Inter', sans-serif;
         }
 
+        /* Красивый шрифт для названий тарифов */
         .tariff-name {
             font-size: 1.8rem;
             font-weight: 700;
@@ -255,6 +359,7 @@
             -webkit-background-clip: text;
             background-clip: text;
             color: transparent;
+            font-family: 'Orbitron', monospace;
         }
 
         .tariff-price {
@@ -262,11 +367,13 @@
             font-weight: 800;
             color: #3b82f6;
             margin-bottom: 1rem;
+            font-family: 'Orbitron', monospace;
         }
 
         .tariff-price span {
             font-size: 1rem;
             color: #94a3b8;
+            font-family: 'Inter', sans-serif;
         }
 
         .tariff-features {
@@ -280,6 +387,7 @@
             display: flex;
             align-items: center;
             gap: 0.5rem;
+            font-family: 'Inter', sans-serif;
         }
 
         .tariff-features li::before {
@@ -288,6 +396,7 @@
             font-weight: bold;
         }
 
+        /* Кнопки с красивым шрифтом */
         .tariff-btn {
             background: linear-gradient(135deg, #3b82f6, #06b6d4);
             border: none;
@@ -299,6 +408,7 @@
             transition: all 0.3s ease;
             width: 100%;
             font-size: 1rem;
+            font-family: 'Orbitron', monospace;
         }
 
         .tariff-btn:hover {
@@ -306,11 +416,13 @@
             box-shadow: 0 5px 15px rgba(59, 130, 246, 0.4);
         }
 
+        /* ФУТЕР — обычный шрифт без изменений */
         footer {
             text-align: center;
             padding: 2rem;
             color: #64748b;
             font-size: 0.85rem;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
 
         @media (max-width: 768px) {
@@ -319,7 +431,7 @@
             }
             
             h1 {
-                font-size: 1.8rem;
+                font-size: 2rem;
             }
             
             .nav-btn {
@@ -343,16 +455,46 @@
             .tariff-price {
                 font-size: 2rem;
             }
+            
+            .floating-word {
+                font-size: 1rem;
+            }
+            
+            .floating-word:nth-child(2),
+            .floating-word:nth-child(4),
+            .floating-word:nth-child(8),
+            .floating-word:nth-child(14) {
+                font-size: 1.2rem;
+            }
         }
     </style>
 </head>
 <body>
     <div class="bg-animation"></div>
     
+    <!-- Летающие слова -->
+    <div class="floating-words">
+        <div class="floating-word">VPN</div>
+        <div class="floating-word">Свободный интернет</div>
+        <div class="floating-word">РКН</div>
+        <div class="floating-word">Безопасность</div>
+        <div class="floating-word">Анонимность</div>
+        <div class="floating-word">Шифрование</div>
+        <div class="floating-word">AES-256</div>
+        <div class="floating-word">Блокировок нет</div>
+        <div class="floating-word">Приватность</div>
+        <div class="floating-word">Турция</div>
+        <div class="floating-word">Telegram</div>
+        <div class="floating-word">YouTube</div>
+        <div class="floating-word">Instagram</div>
+        <div class="floating-word">WhatsApp</div>
+        <div class="floating-word">Netflix</div>
+    </div>
+    
     <div class="container">
         <header>
             <div class="logo">
-                <span class="logo-icon">🛡️</span>
+                <span class="logo-icon">🩺🔒</span>
                 <h1>Doctor VPN</h1>
             </div>
             <p class="tagline">Ваш личный доктор в мире интернет-безопасности</p>
